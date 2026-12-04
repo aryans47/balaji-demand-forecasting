@@ -14,8 +14,8 @@ service and Streamlit app on Render, with management reporting in Power BI.
 | --- | --- | --- |
 | 1 | Repository, synthetic data generator, validation (DV-01–DV-08), DuckDB warehouse | Done |
 | 2 | Demand cleaning, features, baselines, rolling backtest, EDA notebook | Done |
-| 3 | Exponential smoothing, LightGBM, champion selection, prediction intervals | Next |
-| 4 | Replenishment rules, alerts, SHAP explanations, Power BI export | Planned |
+| 3 | Exponential smoothing, LightGBM, ensemble, champion selection, prediction intervals, 4-week forecast | Done |
+| 4 | Replenishment rules, alerts, SHAP explanations, Power BI export | Next |
 | 5 | FastAPI, Streamlit, Docker, Render deployment | Planned |
 
 ## Quick start (macOS)
@@ -27,11 +27,13 @@ brew install libomp
 git clone https://github.com/<your-username>/balaji-demand-forecasting.git
 cd balaji-demand-forecasting
 make setup        # creates .venv and installs packages (Python 3.11 or 3.12)
-make pipeline     # data -> validate/load -> clean demand + features -> backtest
+make pipeline     # data -> load -> clean + features -> backtest -> forecast (~10 min)
 make test         # runs the test suite
 ```
 
-Stages can also be run one by one: `make data`, `make load`, `make features`, `make backtest`.
+Stages can also be run one by one: `make data`, `make load`, `make features`, `make backtest`,
+`make forecast`. If LightGBM cannot load on macOS (missing OpenMP), the pipeline falls back to
+scikit-learn's `HistGradientBoostingRegressor` and records the backend in `artifacts/model_registry.json`.
 The EDA notebook is `notebooks/01_eda.ipynb` (run the pipeline first).
 
 ## The synthetic dataset
@@ -78,7 +80,29 @@ distributors of the same SKU and territory performed that week).
 | M1 Moving average, 4 weeks | 14.6% | −1.5% |
 
 Seasonal naive loses because festival dates move between years (Diwali: 20 Oct 2025, 8 Nov 2026).
-**Target for the models in Sprint 3: beat 14.6% WAPE with absolute bias of 5% or less.**
+
+**Models (Sprint 3).** Same backtest. Parameters and the champion per category were chosen on the
+8 tuning origins only; the table reports the 4 untouched test origins (Aug–Nov 2026).
+
+| Model | Test WAPE | Test bias |
+| --- | --- | --- |
+| M3 Gradient boosting, global, one model per horizon | 10.0% | +0.2% |
+| **Champion (best model per category)** | **10.2%** | **−0.2%** |
+| M4 Ensemble (M2 + M3) | 11.5% | −5.2% |
+| M1 Moving average, 4 weeks (best baseline) | 14.6% | −1.5% |
+| M2 Exponential smoothing, damped trend | 15.4% | −10.6% |
+| M0 Seasonal naive with trend | 20.4% | −1.3% |
+
+The champion cuts forecast error by about 30% against the best baseline with almost no bias. The
+80% prediction intervals cover 77% of test actuals. Exponential smoothing does well on the tuning
+period but under-forecasts the festival-heavy test period: it cannot see festivals or promotions,
+which the gradient-boosting model learns from its features.
+(Figures from a run using the scikit-learn backend; a LightGBM run gives similar results.)
+
+**Forecast output.** `make forecast` trains the champions on all history and writes
+`artifacts/forecast.parquet`: 4 weeks × 468 territory × SKU series with an 80% interval, model
+name and version. `artifacts/model_registry.json` records parameters, champions, intervals,
+test metrics, the training cut-off and a data snapshot ID.
 
 ## Project structure
 
@@ -96,9 +120,12 @@ src/balaji_forecast/
   models/metrics.py         WAPE, bias, MAE (BR-21, BR-22)
   models/baselines.py       M0 seasonal naive, M1 moving average
   models/backtest.py        rolling-origin backtest (FR-05, FR-06)
-  pipeline.py               `features` and `backtest` stages
+  models/ets.py             M2 damped-trend exponential smoothing (vectorised)
+  models/gbm.py             M3 global gradient boosting per horizon (LightGBM)
+  models/select.py          ensemble, champion rule (BR-10), prediction intervals
+  pipeline.py               `features`, `backtest` and `forecast` stages
 notebooks/01_eda.ipynb      exploratory data analysis
-artifacts/                  cleaning_report.json, backtest_metrics.json
+artifacts/                  cleaning report, backtest metrics, model registry, forecast
 tests/                      pytest suite
 .github/workflows/ci.yml    lint + tests on every push
 ```

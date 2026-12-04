@@ -61,3 +61,15 @@ validation:
   max_reject_share: 0.02        # DV-08
   outlier_multiple: 5           # DV-07
   outlier_window_weeks: 8
+
+models:
+  ets_grid:                       # M2 damped Holt, tuned per category on tuning origins
+    alpha: [0.05, 0.1, 0.2, 0.3, 0.5]
+    beta: [0.0, 0.05, 0.1]
+    phi: [0.6, 0.8, 0.9, 0.98]
+  gbm_configs:                    # M3 candidates; the best on tuning origins is kept
+    - {n_estimators: 400, learning_rate: 0.05, num_leaves: 31, min_child_samples: 50}
+    - {n_estimators: 700, learning_rate: 0.03, num_leaves: 63, min_child_samples: 30}
+  gbm_common: {subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0}
+  interval_quantiles: [0.1, 0.9]  # 80% prediction interval
+  mlflow: true                    # log backtest runs to ./mlruns if MLflow is installed

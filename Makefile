@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: setup install data load features backtest pipeline test lint audit clean
+.PHONY: setup install data load features backtest forecast pipeline test lint audit clean
 
 setup:            ## create virtual environment and install everything
 	$(PYTHON) -m venv $(VENV)
@@ -23,10 +23,13 @@ load:             ## validate feeds, write staging files, load DuckDB
 features:         ## clean demand (BR-03), build the territory panel and model features
 	$(PY) -m balaji_forecast.pipeline features
 
-backtest:         ## rolling-origin backtest of the models
+backtest:         ## tune and backtest all models, choose champions, build intervals (~5-10 min)
 	$(PY) -m balaji_forecast.pipeline backtest
 
-pipeline: data load features backtest   ## the full weekly run (grows each sprint)
+forecast:         ## train champions on all history and forecast the next 4 weeks
+	$(PY) -m balaji_forecast.pipeline forecast
+
+pipeline: data load features backtest forecast   ## the full weekly run
 
 test:             ## run all tests
 	$(PY) -m pytest

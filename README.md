@@ -86,18 +86,18 @@ Seasonal naive loses because festival dates move between years (Diwali: 20 Oct 2
 
 | Model | Test WAPE | Test bias |
 | --- | --- | --- |
-| M3 Gradient boosting, global, one model per horizon | 10.0% | +0.2% |
-| **Champion (best model per category)** | **10.2%** | **−0.2%** |
-| M4 Ensemble (M2 + M3) | 11.5% | −5.2% |
+| M3 LightGBM, global, one model per horizon | 9.8% | −0.5% |
+| **Champion (best model per category)** | **9.9%** | **−0.9%** |
+| M4 Ensemble (M2 + M3) | 11.5% | −5.6% |
 | M1 Moving average, 4 weeks (best baseline) | 14.6% | −1.5% |
 | M2 Exponential smoothing, damped trend | 15.4% | −10.6% |
 | M0 Seasonal naive with trend | 20.4% | −1.3% |
 
-The champion cuts forecast error by about 30% against the best baseline with almost no bias. The
-80% prediction intervals cover 77% of test actuals. Exponential smoothing does well on the tuning
+The champion cuts forecast error by about 32% against the best baseline with almost no bias. The
+80% prediction intervals cover 78.6% of test actuals. Exponential smoothing does well on the tuning
 period but under-forecasts the festival-heavy test period: it cannot see festivals or promotions,
 which the gradient-boosting model learns from its features.
-(Figures from a run using the scikit-learn backend; a LightGBM run gives similar results.)
+(LightGBM 4.5 run.)
 
 **Forecast output.** `make forecast` trains the champions on all history and writes
 `artifacts/forecast.parquet`: 4 weeks × 468 territory × SKU series with an 80% interval, model

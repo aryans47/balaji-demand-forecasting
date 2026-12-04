@@ -1,0 +1,329 @@
+{
+  "selected_at": "2026-12-05T02:11:06",
+  "gbm_backend": "lightgbm",
+  "ets_params": {
+    "Confectionery": {
+      "alpha": 0.05,
+      "beta": 0.0,
+      "phi": 0.6
+    },
+    "Namkeen": {
+      "alpha": 0.05,
+      "beta": 0.0,
+      "phi": 0.6
+    },
+    "Noodles": {
+      "alpha": 0.05,
+      "beta": 0.0,
+      "phi": 0.6
+    },
+    "Wafers": {
+      "alpha": 0.05,
+      "beta": 0.0,
+      "phi": 0.6
+    },
+    "Western snacks": {
+      "alpha": 0.1,
+      "beta": 0.05,
+      "phi": 0.6
+    }
+  },
+  "gbm_params": {
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "n_estimators": 700,
+    "learning_rate": 0.03,
+    "num_leaves": 63,
+    "min_child_samples": 30
+  },
+  "champions": [
+    {
+      "category": "Confectionery",
+      "champion": "M4_ensemble",
+      "tune_wape_pct": 9.02,
+      "tune_bias_pct": -0.24,
+      "best_baseline": "M1_moving_average_4",
+      "baseline_tune_wape_pct": 10.72
+    },
+    {
+      "category": "Namkeen",
+      "champion": "M3_lightgbm",
+      "tune_wape_pct": 9.65,
+      "tune_bias_pct": -0.04,
+      "best_baseline": "M1_moving_average_4",
+      "baseline_tune_wape_pct": 13.77
+    },
+    {
+      "category": "Noodles",
+      "champion": "M3_lightgbm",
+      "tune_wape_pct": 9.62,
+      "tune_bias_pct": -0.2,
+      "best_baseline": "M1_moving_average_4",
+      "baseline_tune_wape_pct": 12.57
+    },
+    {
+      "category": "Wafers",
+      "champion": "M3_lightgbm",
+      "tune_wape_pct": 9.49,
+      "tune_bias_pct": 0.06,
+      "best_baseline": "M1_moving_average_4",
+      "baseline_tune_wape_pct": 12.25
+    },
+    {
+      "category": "Western snacks",
+      "champion": "M3_lightgbm",
+      "tune_wape_pct": 9.31,
+      "tune_bias_pct": -0.06,
+      "best_baseline": "M1_moving_average_4",
+      "baseline_tune_wape_pct": 12.23
+    }
+  ],
+  "intervals": [
+    {
+      "category": "Confectionery",
+      "horizon": 1,
+      "q_low": 0.8619891034,
+      "q_high": 1.1536752437
+    },
+    {
+      "category": "Confectionery",
+      "horizon": 2,
+      "q_low": 0.8622947868,
+      "q_high": 1.1476655772
+    },
+    {
+      "category": "Confectionery",
+      "horizon": 3,
+      "q_low": 0.8576116111,
+      "q_high": 1.1420279544
+    },
+    {
+      "category": "Confectionery",
+      "horizon": 4,
+      "q_low": 0.8515590051,
+      "q_high": 1.1700980633
+    },
+    {
+      "category": "Namkeen",
+      "horizon": 1,
+      "q_low": 0.8478625181,
+      "q_high": 1.1717128718
+    },
+    {
+      "category": "Namkeen",
+      "horizon": 2,
+      "q_low": 0.8519402863,
+      "q_high": 1.1707534284
+    },
+    {
+      "category": "Namkeen",
+      "horizon": 3,
+      "q_low": 0.8373251213,
+      "q_high": 1.1560840926
+    },
+    {
+      "category": "Namkeen",
+      "horizon": 4,
+      "q_low": 0.8419776644,
+      "q_high": 1.1728143146
+    },
+    {
+      "category": "Noodles",
+      "horizon": 1,
+      "q_low": 0.8396932404,
+      "q_high": 1.2051222894
+    },
+    {
+      "category": "Noodles",
+      "horizon": 2,
+      "q_low": 0.8368891001,
+      "q_high": 1.1569579622
+    },
+    {
+      "category": "Noodles",
+      "horizon": 3,
+      "q_low": 0.8396564107,
+      "q_high": 1.146692597
+    },
+    {
+      "category": "Noodles",
+      "horizon": 4,
+      "q_low": 0.8386890076,
+      "q_high": 1.1825774096
+    },
+    {
+      "category": "Wafers",
+      "horizon": 1,
+      "q_low": 0.8540484301,
+      "q_high": 1.1621487385
+    },
+    {
+      "category": "Wafers",
+      "horizon": 2,
+      "q_low": 0.8484036208,
+      "q_high": 1.1571514297
+    },
+    {
+      "category": "Wafers",
+      "horizon": 3,
+      "q_low": 0.8299701855,
+      "q_high": 1.1501882862
+    },
+    {
+      "category": "Wafers",
+      "horizon": 4,
+      "q_low": 0.8460331167,
+      "q_high": 1.16618432
+    },
+    {
+      "category": "Western snacks",
+      "horizon": 1,
+      "q_low": 0.8491094442,
+      "q_high": 1.1630801808
+    },
+    {
+      "category": "Western snacks",
+      "horizon": 2,
+      "q_low": 0.8525635616,
+      "q_high": 1.1679932782
+    },
+    {
+      "category": "Western snacks",
+      "horizon": 3,
+      "q_low": 0.8369855498,
+      "q_high": 1.1398086447
+    },
+    {
+      "category": "Western snacks",
+      "horizon": 4,
+      "q_low": 0.8498892559,
+      "q_high": 1.1709837278
+    }
+  ],
+  "interval_coverage_test": 0.786,
+  "test_metrics": [
+    {
+      "model": "Champion",
+      "split": "test",
+      "wape_pct": 9.94,
+      "bias_pct": -0.86,
+      "mae": 232.7,
+      "n": 7488
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "wape_pct": 20.36,
+      "bias_pct": -1.26,
+      "mae": 476.5,
+      "n": 7488
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "wape_pct": 14.57,
+      "bias_pct": -1.45,
+      "mae": 340.9,
+      "n": 7488
+    },
+    {
+      "model": "M2_ets_damped",
+      "split": "test",
+      "wape_pct": 15.41,
+      "bias_pct": -10.61,
+      "mae": 360.7,
+      "n": 7488
+    },
+    {
+      "model": "M3_lightgbm",
+      "split": "test",
+      "wape_pct": 9.79,
+      "bias_pct": -0.53,
+      "mae": 229.1,
+      "n": 7488
+    },
+    {
+      "model": "M4_ensemble",
+      "split": "test",
+      "wape_pct": 11.54,
+      "bias_pct": -5.57,
+      "mae": 270.2,
+      "n": 7488
+    }
+  ],
+  "last_run_id": "2026W50-20261205T0211",
+  "forecast_origin": "2026-12-07",
+  "trained_through_week": "2026-11-30",
+  "data_snapshot_id": "a06370439f6a",
+  "feature_importance_gain": {
+    "h1": {
+      "discount_pct": 3455.2,
+      "week_of_year": 2574.9,
+      "fest_diwali": 2088.9,
+      "sku_id": 2050.2,
+      "roll_mean_13": 1451.5,
+      "month": 1209.6,
+      "territory_id": 983.2,
+      "roll_mean_4_ly": 950.3,
+      "promotion_flag": 839.3,
+      "weeks_since_launch": 635.4,
+      "lag_52": 633.9,
+      "post_promo": 579.4,
+      "lag_13": 543.6,
+      "lag_1": 540.6,
+      "fest_holi": 517.8
+    },
+    "h2": {
+      "week_of_year": 4551.3,
+      "discount_pct": 4346.7,
+      "sku_id": 2355.8,
+      "fest_diwali": 2079.8,
+      "roll_mean_13": 1427.7,
+      "territory_id": 1112.1,
+      "roll_mean_4_ly": 1064.8,
+      "month": 1003.3,
+      "promotion_flag": 904.7,
+      "weeks_since_launch": 902.4,
+      "lag_52": 807.1,
+      "lag_13": 703.7,
+      "fest_holi": 573.7,
+      "product_family": 419.6,
+      "roll_std_13": 392.9
+    },
+    "h3": {
+      "week_of_year": 5853.3,
+      "discount_pct": 4476.5,
+      "sku_id": 2674.0,
+      "fest_diwali": 1885.5,
+      "roll_mean_13": 1452.5,
+      "weeks_since_launch": 1326.2,
+      "territory_id": 1202.6,
+      "promotion_flag": 1094.8,
+      "roll_mean_4_ly": 1051.5,
+      "lag_52": 937.6,
+      "lag_13": 848.1,
+      "month": 796.7,
+      "fest_holi": 615.7,
+      "flavour": 471.3,
+      "roll_std_8": 397.3
+    },
+    "h4": {
+      "week_of_year": 5586.5,
+      "discount_pct": 4717.4,
+      "sku_id": 2839.8,
+      "fest_diwali": 2018.9,
+      "weeks_since_launch": 1968.0,
+      "roll_mean_13": 1526.2,
+      "month": 1479.0,
+      "territory_id": 1240.2,
+      "lag_52": 1117.5,
+      "roll_mean_4_ly": 1018.6,
+      "promotion_flag": 854.4,
+      "lag_13": 707.4,
+      "fest_holi": 557.5,
+      "category": 478.2,
+      "flavour": 433.7
+    }
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "overall": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "wape_pct": 20.36,
+      "bias_pct": -1.26,
+      "mae": 476.5,
+      "n": 7488
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "wape_pct": 16.09,
+      "bias_pct": 0.7,
+      "mae": 317.5,
+      "n": 15288
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "wape_pct": 14.57,
+      "bias_pct": -1.45,
+      "mae": 340.9,
+      "n": 7488
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "wape_pct": 12.43,
+      "bias_pct": -1.11,
+      "mae": 245.2,
+      "n": 15288
+    }
+  ],
+  "by_horizon": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "horizon": 1,
+      "wape_pct": 20.89,
+      "bias_pct": -4.99,
+      "mae": 506.5,
+      "n": 1872
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "horizon": 2,
+      "wape_pct": 21.7,
+      "bias_pct": 7.86,
+      "mae": 485.6,
+      "n": 1872
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "horizon": 3,
+      "wape_pct": 18.58,
+      "bias_pct": 4.46,
+      "mae": 427.0,
+      "n": 1872
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "horizon": 4,
+      "wape_pct": 20.28,
+      "bias_pct": -11.47,
+      "mae": 487.1,
+      "n": 1872
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "horizon": 1,
+      "wape_pct": 15.2,
+      "bias_pct": -0.12,
+      "mae": 300.8,
+      "n": 3828
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "horizon": 2,
+      "wape_pct": 16.31,
+      "bias_pct": 0.08,
+      "mae": 326.0,
+      "n": 3828
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "horizon": 3,
+      "wape_pct": 16.65,
+      "bias_pct": 2.02,
+      "mae": 325.5,
+      "n": 3816
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "horizon": 4,
+      "wape_pct": 16.23,
+      "bias_pct": 0.83,
+      "mae": 317.6,
+      "n": 3816
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "horizon": 1,
+      "wape_pct": 12.38,
+      "bias_pct": -4.87,
+      "mae": 300.1,
+      "n": 1872
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "horizon": 2,
+      "wape_pct": 16.9,
+      "bias_pct": 3.09,
+      "mae": 378.2,
+      "n": 1872
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "horizon": 3,
+      "wape_pct": 13.58,
+      "bias_pct": 0.37,
+      "mae": 312.2,
+      "n": 1872
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "horizon": 4,
+      "wape_pct": 15.54,
+      "bias_pct": -3.97,
+      "mae": 373.2,
+      "n": 1872
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "horizon": 1,
+      "wape_pct": 11.77,
+      "bias_pct": -1.46,
+      "mae": 232.9,
+      "n": 3828
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "horizon": 2,
+      "wape_pct": 13.12,
+      "bias_pct": -2.42,
+      "mae": 262.3,
+      "n": 3828
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "horizon": 3,
+      "wape_pct": 12.47,
+      "bias_pct": -0.21,
+      "mae": 243.8,
+      "n": 3816
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "horizon": 4,
+      "wape_pct": 12.35,
+      "bias_pct": -0.32,
+      "mae": 241.7,
+      "n": 3816
+    }
+  ],
+  "by_category": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "category": "Confectionery",
+      "wape_pct": 21.65,
+      "bias_pct": -0.75,
+      "mae": 521.3,
+      "n": 576
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "category": "Namkeen",
+      "wape_pct": 23.99,
+      "bias_pct": -1.57,
+      "mae": 397.1,
+      "n": 2304
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "category": "Noodles",
+      "wape_pct": 15.9,
+      "bias_pct": -0.53,
+      "mae": 159.2,
+      "n": 768
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "category": "Wafers",
+      "wape_pct": 19.06,
+      "bias_pct": -1.55,
+      "mae": 568.7,
+      "n": 2688
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "category": "Western snacks",
+      "wape_pct": 19.86,
+      "bias_pct": -0.63,
+      "mae": 609.4,
+      "n": 1152
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "category": "Confectionery",
+      "wape_pct": 15.72,
+      "bias_pct": 0.39,
+      "mae": 319.2,
+      "n": 1464
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "category": "Namkeen",
+      "wape_pct": 17.19,
+      "bias_pct": 0.94,
+      "mae": 236.5,
+      "n": 4608
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "category": "Noodles",
+      "wape_pct": 16.26,
+      "bias_pct": 0.61,
+      "mae": 146.1,
+      "n": 1536
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "category": "Wafers",
+      "wape_pct": 16.01,
+      "bias_pct": 0.92,
+      "mae": 401.8,
+      "n": 5376
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "category": "Western snacks",
+      "wape_pct": 15.26,
+      "bias_pct": 0.1,
+      "mae": 395.9,
+      "n": 2304
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "category": "Confectionery",
+      "wape_pct": 16.04,
+      "bias_pct": -3.06,
+      "mae": 386.3,
+      "n": 576
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "category": "Namkeen",
+      "wape_pct": 16.9,
+      "bias_pct": -2.08,
+      "mae": 279.8,
+      "n": 2304
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "category": "Noodles",
+      "wape_pct": 11.42,
+      "bias_pct": 0.76,
+      "mae": 114.3,
+      "n": 768
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "category": "Wafers",
+      "wape_pct": 13.94,
+      "bias_pct": -1.11,
+      "mae": 415.9,
+      "n": 2688
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "category": "Western snacks",
+      "wape_pct": 13.58,
+      "bias_pct": -1.4,
+      "mae": 416.6,
+      "n": 1152
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "category": "Confectionery",
+      "wape_pct": 10.72,
+      "bias_pct": -0.26,
+      "mae": 217.8,
+      "n": 1464
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "category": "Namkeen",
+      "wape_pct": 13.77,
+      "bias_pct": -0.95,
+      "mae": 189.4,
+      "n": 4608
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "category": "Noodles",
+      "wape_pct": 12.57,
+      "bias_pct": -1.42,
+      "mae": 113.0,
+      "n": 1536
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "category": "Wafers",
+      "wape_pct": 12.25,
+      "bias_pct": -1.23,
+      "mae": 307.3,
+      "n": 5376
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "category": "Western snacks",
+      "wape_pct": 12.23,
+      "bias_pct": -1.36,
+      "mae": 317.2,
+      "n": 2304
+    }
+  ],
+  "by_state": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "state": "Gujarat",
+      "wape_pct": 18.66,
+      "bias_pct": -0.53,
+      "mae": 469.7,
+      "n": 2496
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "state": "Madhya Pradesh",
+      "wape_pct": 20.13,
+      "bias_pct": -1.15,
+      "mae": 403.2,
+      "n": 1248
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "state": "Maharashtra",
+      "wape_pct": 22.36,
+      "bias_pct": -1.79,
+      "mae": 580.2,
+      "n": 2496
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "state": "Rajasthan",
+      "wape_pct": 19.63,
+      "bias_pct": -1.88,
+      "mae": 356.3,
+      "n": 1248
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "state": "Gujarat",
+      "wape_pct": 15.66,
+      "bias_pct": 0.31,
+      "mae": 336.7,
+      "n": 5096
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "state": "Madhya Pradesh",
+      "wape_pct": 17.74,
+      "bias_pct": 0.57,
+      "mae": 300.9,
+      "n": 2548
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "state": "Maharashtra",
+      "wape_pct": 16.12,
+      "bias_pct": 0.84,
+      "mae": 345.2,
+      "n": 5096
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "state": "Rajasthan",
+      "wape_pct": 15.42,
+      "bias_pct": 1.49,
+      "mae": 240.3,
+      "n": 2548
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "state": "Gujarat",
+      "wape_pct": 14.3,
+      "bias_pct": -1.2,
+      "mae": 360.1,
+      "n": 2496
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "state": "Madhya Pradesh",
+      "wape_pct": 15.85,
+      "bias_pct": -1.17,
+      "mae": 317.6,
+      "n": 1248
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "state": "Maharashtra",
+      "wape_pct": 14.73,
+      "bias_pct": -1.6,
+      "mae": 382.4,
+      "n": 2496
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "state": "Rajasthan",
+      "wape_pct": 13.39,
+      "bias_pct": -2.05,
+      "mae": 243.0,
+      "n": 1248
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "state": "Gujarat",
+      "wape_pct": 12.95,
+      "bias_pct": -0.89,
+      "mae": 278.3,
+      "n": 5096
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "state": "Madhya Pradesh",
+      "wape_pct": 13.75,
+      "bias_pct": -1.58,
+      "mae": 233.3,
+      "n": 2548
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "state": "Maharashtra",
+      "wape_pct": 11.56,
+      "bias_pct": -1.08,
+      "mae": 247.7,
+      "n": 5096
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "state": "Rajasthan",
+      "wape_pct": 11.92,
+      "bias_pct": -1.29,
+      "mae": 185.7,
+      "n": 2548
+    }
+  ],
+  "festival_vs_normal": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "festival_window": false,
+      "wape_pct": 16.87,
+      "bias_pct": 0.31,
+      "mae": 367.8,
+      "n": 1872
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "festival_window": true,
+      "wape_pct": 21.42,
+      "bias_pct": -1.73,
+      "mae": 512.8,
+      "n": 5616
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "festival_window": false,
+      "wape_pct": 16.05,
+      "bias_pct": 0.93,
+      "mae": 312.6,
+      "n": 10008
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "festival_window": true,
+      "wape_pct": 16.17,
+      "bias_pct": 0.27,
+      "mae": 326.7,
+      "n": 5280
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "festival_window": false,
+      "wape_pct": 15.32,
+      "bias_pct": 5.46,
+      "mae": 334.1,
+      "n": 1872
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "festival_window": true,
+      "wape_pct": 14.34,
+      "bias_pct": -3.55,
+      "mae": 343.2,
+      "n": 5616
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "festival_window": false,
+      "wape_pct": 12.18,
+      "bias_pct": -0.45,
+      "mae": 237.2,
+      "n": 10008
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "festival_window": true,
+      "wape_pct": 12.88,
+      "bias_pct": -2.32,
+      "mae": 260.3,
+      "n": 5280
+    }
+  ],
+  "overall_vs_true": [
+    {
+      "model": "M0_seasonal_naive",
+      "split": "test",
+      "wape_pct": 20.41,
+      "bias_pct": -1.37,
+      "mae": 478.3,
+      "n": 7488
+    },
+    {
+      "model": "M0_seasonal_naive",
+      "split": "tune",
+      "wape_pct": 16.15,
+      "bias_pct": 0.53,
+      "mae": 319.1,
+      "n": 15288
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "test",
+      "wape_pct": 14.64,
+      "bias_pct": -1.56,
+      "mae": 343.1,
+      "n": 7488
+    },
+    {
+      "model": "M1_moving_average_4",
+      "split": "tune",
+      "wape_pct": 12.53,
+      "bias_pct": -1.28,
+      "mae": 247.6,
+      "n": 15288
+    }
+  ]
+}

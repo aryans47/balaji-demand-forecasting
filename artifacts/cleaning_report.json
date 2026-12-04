@@ -1,0 +1,8 @@
+{
+  "stockout_rows": 9516,
+  "recorded_vs_true_gap_pct": -9.32,
+  "cleaned_vs_true_gap_pct": -2.42,
+  "recorded_wape_pct": 9.32,
+  "cleaned_wape_pct": 6.78,
+  "lost_demand_recovered_pct": 74.0
+}

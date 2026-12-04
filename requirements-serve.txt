@@ -1,0 +1,9 @@
+# Slim environment for Render (API + Streamlit). No training libraries, to stay within 512 MB RAM.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+pyyaml==6.0.2
+fastapi==0.115.5
+uvicorn==0.32.1
+streamlit==1.40.2
+plotly==5.24.1

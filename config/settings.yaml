@@ -1,0 +1,63 @@
+# Balaji Wafers demand forecasting - project settings
+# Business rule IDs (BR-xx, DV-xx) refer to the Phase 2 business analysis document.
+# All data is synthetic. Figures are NOT actual Balaji Wafers results.
+
+random_seed: 42
+
+paths:
+  raw: data/raw
+  staging: data/staging
+  warehouse: data/warehouse.duckdb
+  eval: data/eval
+  features: data/features
+  artifacts: artifacts
+  exports: exports
+
+history:
+  start_week: 2023-01-02        # Monday
+  end_week: 2026-11-30          # Monday, last complete week
+
+generator:
+  noise_shape: 40               # gamma-Poisson shape; higher = less noise
+  territory_shock_sd: 0.05      # common weekly shock per territory
+  promo_events_per_year: 1.5    # per SKU x territory
+  promo_length_weeks: [2, 3]
+  promo_discount_range: [0.05, 0.20]
+  promo_uplift_per_discount: 2.0   # 10% off -> +20% demand
+  post_promo_dip: 0.92
+  initial_cover_weeks: 1.5
+  asis_order_cover_weeks: 1.5   # as-is policy: order up to 1.5 x avg of last 2 weeks
+  factory_fill_rate: 0.97
+  plant_shortage_prob: 0.03     # chance a plant ships at reduced fill in a week
+  plant_shortage_fill: 0.70
+  damage_return_rate: 0.004
+  inject_errors: true           # add a few bad rows so validation has work to do
+
+forecast:
+  horizons: [1, 2, 3, 4]
+  cleaning_window_weeks: 4      # BR-03
+  distributor_share_weeks: 8    # BR-07
+  festival_window: [-3, 1]      # BR-08
+
+backtest:
+  first_origin: 2025-12-29
+  n_origins: 12
+  step_weeks: 4
+  tuning_origins: 8
+
+replenishment:
+  service_level: 0.95           # BR-11
+  review_period_weeks: 1        # BR-13
+  shelf_life_cover_cap: 0.40    # BR-15
+  expiry_alert_days: 30         # BR-17
+
+overrides:
+  max_pct_without_approval: 0.20  # BR-18
+
+model_selection:
+  max_abs_bias: 0.05            # BR-10
+
+validation:
+  max_reject_share: 0.02        # DV-08
+  outlier_multiple: 5           # DV-07
+  outlier_window_weeks: 8

@@ -20,7 +20,7 @@ jobs:
           pip install -r requirements.txt
           pip install -e .
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests api app
       - name: Test
         run: pytest
       - name: Dependency audit

@@ -381,7 +381,31 @@ def stage_replenish(settings: Settings) -> pd.DataFrame:
     print(f"\nRecommendations for {len(rec):,} distributor x SKU pairs, stock as of {rec['stock_week'].iloc[0]:%Y-%m-%d}")
     print(rec["alert_status"].value_counts().to_string())
     print(f"Total recommended order: {rec['recommended_order_units'].sum():,} packs")
+    write_serving_artifacts(settings, backtest)
     return rec
+
+
+def write_serving_artifacts(settings: Settings, backtest: pd.DataFrame) -> None:
+    """Small read-only files the API and web app need besides forecasts and orders."""
+    art = _dir(settings, "artifacts")
+    t = read_staging(settings, ["dim_product", "dim_territory", "dim_distributor"])
+    panel = pd.read_parquet(settings.path("features") / "panel.parquet").dropna(subset=["demand"])
+    last = panel["week_start"].max()
+    hist = panel[panel["week_start"] > last - pd.Timedelta(weeks=78)]
+    hist[["territory_id", "sku_id", "week_start", "units_sold", "demand", "promotion_flag"]].to_parquet(
+        art / "history.parquet", index=False)
+    bt = backtest[backtest["model"].isin(["Champion", "M1_moving_average_4"]) & (backtest["split"] == "test")]
+    bt[["model", "origin", "horizon", "week_start", "territory_id", "sku_id", "category", "actual",
+        "forecast"]].to_parquet(art / "backtest_test.parquet", index=False)
+    meta = {
+        "products": _records(t["dim_product"][["sku_id", "sku_name", "category", "flavour", "pack_size_g",
+                                               "mrp_inr", "case_size", "shelf_life_days"]]),
+        "territories": _records(t["dim_territory"]),
+        "distributors": _records(t["dim_distributor"][["distributor_id", "distributor_name", "territory_id",
+                                                       "tier"]]),
+        "history_through": str(last.date()),
+    }
+    _write_json(meta, art / "meta.json")
 
 
 def stage_powerbi(settings: Settings):

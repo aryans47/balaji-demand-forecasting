@@ -1,0 +1,34 @@
+# Render Blueprint: two free web services built from this repository.
+# Both read the committed artifacts/ folder; nothing is trained on Render.
+services:
+  - type: web
+    name: balaji-forecast-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-serve.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: PYTHONPATH
+        value: src
+      - key: API_KEY
+        generateValue: true
+
+  - type: web
+    name: balaji-forecast-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-serve.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: PYTHONPATH
+        value: src
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"

@@ -82,7 +82,7 @@ def recommend(weekly_forecast, sigma_weekly, lead_time_days, on_hand, in_transit
         ["Will stock out", "At risk", "Excess"], "OK")
 
     return pd.DataFrame({
-        "forecast_week1": F[:, 0], "demand_lead_time": d_lead, "demand_lead_plus_review": d_cycle,
+        "sigma_weekly": sigma, "forecast_week1": F[:, 0], "demand_lead_time": d_lead, "demand_lead_plus_review": d_cycle,
         "safety_stock": ss, "reorder_point": rop, "order_up_to": s_level,
         "inventory_position": position, "recommended_order_units": order.astype(int),
         "weeks_of_cover_after_order": (position + order) / weekly_rate,

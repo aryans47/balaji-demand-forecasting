@@ -1,0 +1,733 @@
+{
+  "products": [
+    {
+      "sku_id": "WAF-SS-020",
+      "sku_name": "Simply Salted 20 g",
+      "category": "Wafers",
+      "flavour": "Simply Salted",
+      "pack_size_g": 20,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-SS-045",
+      "sku_name": "Simply Salted 45 g",
+      "category": "Wafers",
+      "flavour": "Simply Salted",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-SS-090",
+      "sku_name": "Simply Salted 90 g",
+      "category": "Wafers",
+      "flavour": "Simply Salted",
+      "pack_size_g": 90,
+      "mrp_inr": 20.0,
+      "case_size": 36,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-SS-150",
+      "sku_name": "Simply Salted 150 g",
+      "category": "Wafers",
+      "flavour": "Simply Salted",
+      "pack_size_g": 150,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-MS-020",
+      "sku_name": "Masala 20 g",
+      "category": "Wafers",
+      "flavour": "Masala",
+      "pack_size_g": 20,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-MS-045",
+      "sku_name": "Masala 45 g",
+      "category": "Wafers",
+      "flavour": "Masala",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-MS-090",
+      "sku_name": "Masala 90 g",
+      "category": "Wafers",
+      "flavour": "Masala",
+      "pack_size_g": 90,
+      "mrp_inr": 20.0,
+      "case_size": 36,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-TM-020",
+      "sku_name": "Tomato 20 g",
+      "category": "Wafers",
+      "flavour": "Tomato",
+      "pack_size_g": 20,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-TM-045",
+      "sku_name": "Tomato 45 g",
+      "category": "Wafers",
+      "flavour": "Tomato",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-CO-045",
+      "sku_name": "Cream and Onion 45 g",
+      "category": "Wafers",
+      "flavour": "Cream and Onion",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-CO-090",
+      "sku_name": "Cream and Onion 90 g",
+      "category": "Wafers",
+      "flavour": "Cream and Onion",
+      "pack_size_g": 90,
+      "mrp_inr": 20.0,
+      "case_size": 36,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-CH-020",
+      "sku_name": "Chaat 20 g",
+      "category": "Wafers",
+      "flavour": "Chaat",
+      "pack_size_g": 20,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-CH-045",
+      "sku_name": "Chaat 45 g",
+      "category": "Wafers",
+      "flavour": "Chaat",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WAF-PD-045",
+      "sku_name": "Pudina 45 g",
+      "category": "Wafers",
+      "flavour": "Pudina",
+      "pack_size_g": 45,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "NMK-AS-040",
+      "sku_name": "Aloo Sev 40 g",
+      "category": "Namkeen",
+      "flavour": "Aloo Sev",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-AS-080",
+      "sku_name": "Aloo Sev 80 g",
+      "category": "Namkeen",
+      "flavour": "Aloo Sev",
+      "pack_size_g": 80,
+      "mrp_inr": 20.0,
+      "case_size": 36,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-AS-200",
+      "sku_name": "Aloo Sev 200 g",
+      "category": "Namkeen",
+      "flavour": "Aloo Sev",
+      "pack_size_g": 200,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-RS-040",
+      "sku_name": "Ratlami Sev 40 g",
+      "category": "Namkeen",
+      "flavour": "Ratlami Sev",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-RS-200",
+      "sku_name": "Ratlami Sev 200 g",
+      "category": "Namkeen",
+      "flavour": "Ratlami Sev",
+      "pack_size_g": 200,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-MD-040",
+      "sku_name": "Moong Dal 40 g",
+      "category": "Namkeen",
+      "flavour": "Moong Dal",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-MD-200",
+      "sku_name": "Moong Dal 200 g",
+      "category": "Namkeen",
+      "flavour": "Moong Dal",
+      "pack_size_g": 200,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-SB-040",
+      "sku_name": "Sing Bhujia 40 g",
+      "category": "Namkeen",
+      "flavour": "Sing Bhujia",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-SB-200",
+      "sku_name": "Sing Bhujia 200 g",
+      "category": "Namkeen",
+      "flavour": "Sing Bhujia",
+      "pack_size_g": 200,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-KM-040",
+      "sku_name": "Khatta Meetha 40 g",
+      "category": "Namkeen",
+      "flavour": "Khatta Meetha",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-KM-200",
+      "sku_name": "Khatta Meetha 200 g",
+      "category": "Namkeen",
+      "flavour": "Khatta Meetha",
+      "pack_size_g": 200,
+      "mrp_inr": 50.0,
+      "case_size": 24,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "NMK-CJ-040",
+      "sku_name": "Chana Jor 40 g",
+      "category": "Namkeen",
+      "flavour": "Chana Jor",
+      "pack_size_g": 40,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 150
+    },
+    {
+      "sku_id": "WST-WC-025",
+      "sku_name": "Wheels Classic 25 g",
+      "category": "Western snacks",
+      "flavour": "Wheels Classic",
+      "pack_size_g": 25,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WST-WC-055",
+      "sku_name": "Wheels Classic 55 g",
+      "category": "Western snacks",
+      "flavour": "Wheels Classic",
+      "pack_size_g": 55,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WST-CR-025",
+      "sku_name": "Crunchy Rings 25 g",
+      "category": "Western snacks",
+      "flavour": "Crunchy Rings",
+      "pack_size_g": 25,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WST-CR-055",
+      "sku_name": "Crunchy Rings 55 g",
+      "category": "Western snacks",
+      "flavour": "Crunchy Rings",
+      "pack_size_g": 55,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WST-CP-025",
+      "sku_name": "Cheese Puffs 25 g",
+      "category": "Western snacks",
+      "flavour": "Cheese Puffs",
+      "pack_size_g": 25,
+      "mrp_inr": 5.0,
+      "case_size": 120,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "WST-CP-060",
+      "sku_name": "Cheese Puffs 60 g",
+      "category": "Western snacks",
+      "flavour": "Cheese Puffs",
+      "pack_size_g": 60,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 120
+    },
+    {
+      "sku_id": "NDL-MN-070",
+      "sku_name": "Masala Noodles 70 g",
+      "category": "Noodles",
+      "flavour": "Masala Noodles",
+      "pack_size_g": 70,
+      "mrp_inr": 12.0,
+      "case_size": 48,
+      "shelf_life_days": 270
+    },
+    {
+      "sku_id": "NDL-M4-280",
+      "sku_name": "Masala Noodles 4-pack 280 g",
+      "category": "Noodles",
+      "flavour": "Masala Noodles 4-pack",
+      "pack_size_g": 280,
+      "mrp_inr": 48.0,
+      "case_size": 12,
+      "shelf_life_days": 270
+    },
+    {
+      "sku_id": "NDL-VN-070",
+      "sku_name": "Veg Noodles 70 g",
+      "category": "Noodles",
+      "flavour": "Veg Noodles",
+      "pack_size_g": 70,
+      "mrp_inr": 12.0,
+      "case_size": 48,
+      "shelf_life_days": 270
+    },
+    {
+      "sku_id": "NDL-V4-280",
+      "sku_name": "Veg Noodles 4-pack 280 g",
+      "category": "Noodles",
+      "flavour": "Veg Noodles 4-pack",
+      "pack_size_g": 280,
+      "mrp_inr": 48.0,
+      "case_size": 12,
+      "shelf_life_days": 270
+    },
+    {
+      "sku_id": "CNF-MC-100",
+      "sku_name": "Mango Candy 100 g",
+      "category": "Confectionery",
+      "flavour": "Mango Candy",
+      "pack_size_g": 100,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 365
+    },
+    {
+      "sku_id": "CNF-CC-100",
+      "sku_name": "Cola Candy 100 g",
+      "category": "Confectionery",
+      "flavour": "Cola Candy",
+      "pack_size_g": 100,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 365
+    },
+    {
+      "sku_id": "CNF-JL-100",
+      "sku_name": "Fruit Jelly 100 g",
+      "category": "Confectionery",
+      "flavour": "Fruit Jelly",
+      "pack_size_g": 100,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 365
+    },
+    {
+      "sku_id": "CNF-MT-100",
+      "sku_name": "Milk Toffee 100 g",
+      "category": "Confectionery",
+      "flavour": "Milk Toffee",
+      "pack_size_g": 100,
+      "mrp_inr": 10.0,
+      "case_size": 60,
+      "shelf_life_days": 365
+    }
+  ],
+  "territories": [
+    {
+      "territory_id": "GJ-AHM",
+      "territory_name": "Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "region": "West",
+      "plant_id": "RJK",
+      "lead_time_days": 2
+    },
+    {
+      "territory_id": "GJ-SUR",
+      "territory_name": "Surat",
+      "city": "Surat",
+      "state": "Gujarat",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 2
+    },
+    {
+      "territory_id": "GJ-RJK",
+      "territory_name": "Rajkot",
+      "city": "Rajkot",
+      "state": "Gujarat",
+      "region": "West",
+      "plant_id": "RJK",
+      "lead_time_days": 2
+    },
+    {
+      "territory_id": "GJ-VAD",
+      "territory_name": "Vadodara",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 2
+    },
+    {
+      "territory_id": "MH-MUM",
+      "territory_name": "Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 3
+    },
+    {
+      "territory_id": "MH-PUN",
+      "territory_name": "Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 3
+    },
+    {
+      "territory_id": "MH-NSK",
+      "territory_name": "Nashik",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 3
+    },
+    {
+      "territory_id": "MH-NGP",
+      "territory_name": "Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "region": "West",
+      "plant_id": "VLD",
+      "lead_time_days": 5
+    },
+    {
+      "territory_id": "MP-IDR",
+      "territory_name": "Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "region": "Central",
+      "plant_id": "IDR",
+      "lead_time_days": 2
+    },
+    {
+      "territory_id": "MP-BPL",
+      "territory_name": "Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "region": "Central",
+      "plant_id": "IDR",
+      "lead_time_days": 3
+    },
+    {
+      "territory_id": "RJ-JAI",
+      "territory_name": "Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "region": "North-west",
+      "plant_id": "IDR",
+      "lead_time_days": 4
+    },
+    {
+      "territory_id": "RJ-UDR",
+      "territory_name": "Udaipur",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "region": "North-west",
+      "plant_id": "IDR",
+      "lead_time_days": 4
+    }
+  ],
+  "distributors": [
+    {
+      "distributor_id": "D-GJ-AHM-01",
+      "distributor_name": "Navkar Marketing (Ahmedabad)",
+      "territory_id": "GJ-AHM",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-GJ-AHM-02",
+      "distributor_name": "Om Marketing (Ahmedabad)",
+      "territory_id": "GJ-AHM",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-GJ-AHM-03",
+      "distributor_name": "Umiya Traders (Ahmedabad)",
+      "territory_id": "GJ-AHM",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-GJ-AHM-04",
+      "distributor_name": "Umiya Marketing (Ahmedabad)",
+      "territory_id": "GJ-AHM",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-GJ-SUR-01",
+      "distributor_name": "Krishna Marketing (Surat)",
+      "territory_id": "GJ-SUR",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-GJ-SUR-02",
+      "distributor_name": "Krishna Sales Corp (Surat)",
+      "territory_id": "GJ-SUR",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-GJ-SUR-03",
+      "distributor_name": "Jay Marketing (Surat)",
+      "territory_id": "GJ-SUR",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-GJ-RJK-01",
+      "distributor_name": "Siddhi Distributors (Rajkot)",
+      "territory_id": "GJ-RJK",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-GJ-RJK-02",
+      "distributor_name": "Vishal Sales Corp (Rajkot)",
+      "territory_id": "GJ-RJK",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-GJ-RJK-03",
+      "distributor_name": "Navkar Marketing (Rajkot)",
+      "territory_id": "GJ-RJK",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-GJ-VAD-01",
+      "distributor_name": "Mahalaxmi Enterprises (Vadodara)",
+      "territory_id": "GJ-VAD",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-GJ-VAD-02",
+      "distributor_name": "Balaram Distributors (Vadodara)",
+      "territory_id": "GJ-VAD",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-GJ-VAD-03",
+      "distributor_name": "Ganesh Traders (Vadodara)",
+      "territory_id": "GJ-VAD",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-MUM-01",
+      "distributor_name": "Jay Distributors (Mumbai)",
+      "territory_id": "MH-MUM",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-MUM-02",
+      "distributor_name": "Siddhi Agencies (Mumbai)",
+      "territory_id": "MH-MUM",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-MUM-03",
+      "distributor_name": "Ganesh Sales Corp (Mumbai)",
+      "territory_id": "MH-MUM",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-MH-MUM-04",
+      "distributor_name": "Ganesh Traders (Mumbai)",
+      "territory_id": "MH-MUM",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-MH-PUN-01",
+      "distributor_name": "Vishal Marketing (Pune)",
+      "territory_id": "MH-PUN",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-MH-PUN-02",
+      "distributor_name": "Riddhi Distributors (Pune)",
+      "territory_id": "MH-PUN",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-PUN-03",
+      "distributor_name": "Jay Enterprises (Pune)",
+      "territory_id": "MH-PUN",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-NSK-01",
+      "distributor_name": "Ambika Distributors (Nashik)",
+      "territory_id": "MH-NSK",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-MH-NSK-02",
+      "distributor_name": "Balaram Traders (Nashik)",
+      "territory_id": "MH-NSK",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-MH-NGP-01",
+      "distributor_name": "Umiya Enterprises (Nagpur)",
+      "territory_id": "MH-NGP",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-NGP-02",
+      "distributor_name": "Shree Distributors (Nagpur)",
+      "territory_id": "MH-NGP",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-MH-NGP-03",
+      "distributor_name": "Navkar Distributors (Nagpur)",
+      "territory_id": "MH-NGP",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-MP-IDR-01",
+      "distributor_name": "Om Agencies (Indore)",
+      "territory_id": "MP-IDR",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-MP-IDR-02",
+      "distributor_name": "Sai Traders (Indore)",
+      "territory_id": "MP-IDR",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-MP-IDR-03",
+      "distributor_name": "Vishal Enterprises (Indore)",
+      "territory_id": "MP-IDR",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-MP-BPL-01",
+      "distributor_name": "Krishna Sales Corp (Bhopal)",
+      "territory_id": "MP-BPL",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-MP-BPL-02",
+      "distributor_name": "Shiv Agencies (Bhopal)",
+      "territory_id": "MP-BPL",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-RJ-JAI-01",
+      "distributor_name": "Sai Agencies (Jaipur)",
+      "territory_id": "RJ-JAI",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-RJ-JAI-02",
+      "distributor_name": "Jay Agencies (Jaipur)",
+      "territory_id": "RJ-JAI",
+      "tier": "B"
+    },
+    {
+      "distributor_id": "D-RJ-JAI-03",
+      "distributor_name": "Jay Distributors (Jaipur)",
+      "territory_id": "RJ-JAI",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-RJ-JAI-04",
+      "distributor_name": "Siddhi Marketing (Jaipur)",
+      "territory_id": "RJ-JAI",
+      "tier": "C"
+    },
+    {
+      "distributor_id": "D-RJ-UDR-01",
+      "distributor_name": "Navkar Traders (Udaipur)",
+      "territory_id": "RJ-UDR",
+      "tier": "A"
+    },
+    {
+      "distributor_id": "D-RJ-UDR-02",
+      "distributor_name": "Ambika Agencies (Udaipur)",
+      "territory_id": "RJ-UDR",
+      "tier": "A"
+    }
+  ],
+  "history_through": "2026-11-30"
+}

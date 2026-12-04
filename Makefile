@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: setup install data load features backtest forecast replenish powerbi pipeline test lint audit clean
+.PHONY: setup install data load features backtest forecast replenish powerbi pipeline api app test lint audit clean
 
 setup:            ## create virtual environment and install everything
 	$(PYTHON) -m venv $(VENV)
@@ -37,11 +37,17 @@ powerbi:          ## Excel workbook for the Power BI service (exports/balaji_pow
 
 pipeline: data load features backtest forecast replenish powerbi   ## the full weekly run
 
+api:              ## run the FastAPI service locally -> http://localhost:8000/docs
+	$(VENV)/bin/uvicorn api.main:app --reload --port 8000
+
+app:              ## run the Streamlit app locally -> http://localhost:8501
+	$(VENV)/bin/streamlit run app/streamlit_app.py
+
 test:             ## run all tests
 	$(PY) -m pytest
 
 lint:             ## code style and common bugs
-	$(VENV)/bin/ruff check src tests
+	$(VENV)/bin/ruff check src tests api app
 
 audit:            ## known vulnerabilities in dependencies
 	$(VENV)/bin/pip-audit -r requirements.txt

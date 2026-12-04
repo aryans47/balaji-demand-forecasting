@@ -16,7 +16,16 @@ service and Streamlit app on Render, with management reporting in Power BI.
 | 2 | Demand cleaning, features, baselines, rolling backtest, EDA notebook | Done |
 | 3 | Exponential smoothing, LightGBM, ensemble, champion selection, prediction intervals, 4-week forecast | Done |
 | 4 | Distributor orders, stock-out alerts, policy simulation, forecast drivers (SHAP), Power BI workbook | Done |
-| 5 | FastAPI, Streamlit, Docker, Render deployment | Next |
+| 5 | FastAPI service, Streamlit app, Render deployment | Done |
+| 6 | Power BI report, test report, monitoring, documentation | Next |
+
+## Live demo
+
+- **Web app:** _add your Render app URL here_
+- **API docs:** _add your Render API URL here_ + `/docs`
+
+Free Render services sleep after 15 minutes without traffic; the first visit takes about a minute
+to wake them up.
 
 ## Quick start (macOS)
 
@@ -30,6 +39,9 @@ make setup        # creates .venv and installs packages (Python 3.11 or 3.12)
 make pipeline     # data -> load -> features -> backtest -> forecast -> replenish -> powerbi (~10 min)
 make test         # runs the test suite
 ```
+
+Run the services locally with `make api` (http://localhost:8000/docs) and `make app`
+(http://localhost:8501).
 
 Stages can also be run one by one: `make data`, `make load`, `make features`, `make backtest`,
 `make forecast`, `make replenish`, `make powerbi`. If LightGBM cannot load on macOS (missing OpenMP), the pipeline falls back to
@@ -132,6 +144,25 @@ values (e.g. "Diwali +34%, Promotion +12%, Recent sales trend −5%") in
 `artifacts/forecast.parquet`. Forecasts that change by more than 30%, have short history, have a
 wide interval or fall in a festival window are flagged for planner review.
 
+**Serving (Sprint 5).** The FastAPI service and the Streamlit app read the same committed
+`artifacts/` files through one shared module (`balaji_forecast.serving`), so they always agree and
+nothing is trained or written on the server. Both are deployed on Render's free tier from
+`render.yaml`.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | /v1/health | Run ID, model backend, training cut-off |
+| GET | /v1/meta | SKUs, territories, distributors |
+| GET | /v1/history | Recorded sales and cleaned demand |
+| GET | /v1/forecast | Weeks +1 to +4 with 80% interval, drivers, review flags |
+| GET | /v1/replenishment | Order recommendation per distributor (and SKU) |
+| GET | /v1/alerts | Stock-out and excess alerts, most urgent first |
+| GET | /v1/accuracy | Backtest WAPE and bias by model, horizon, category, state |
+| POST | /v1/replenishment/simulate | What-if order for a given stock position |
+| POST | /v1/admin/reload | Reload artifacts (needs `X-API-Key`) |
+
+Errors share one JSON shape with a `request_id`, and every request is logged as one JSON line.
+
 **Power BI.** `make powerbi` writes `exports/balaji_powerbi.xlsx` (9 star-schema sheets). See
 `docs/powerbi_guide.md` for relationships, DAX measures and the five report pages.
 
@@ -159,10 +190,15 @@ src/balaji_forecast/
   explain/drivers.py        forecast drivers from LightGBM TreeSHAP values (FR-11)
   export/powerbi.py         star-schema Excel workbook for Power BI (FR-10)
   pipeline.py               features, backtest, forecast, replenish and powerbi stages
+  serving/artifacts.py      shared read layer for the API and the app
+api/main.py                 FastAPI service
+app/streamlit_app.py        Streamlit web app
+render.yaml                 Render deployment (two free web services)
+Dockerfile                  serving image for running elsewhere
 notebooks/01_eda.ipynb      exploratory data analysis
 docs/powerbi_guide.md       Power BI model, DAX measures and report pages
 artifacts/                  cleaning report, backtest metrics, model registry, forecast,
-                            replenishment, policy simulation
+                            replenishment, policy simulation, serving files
 tests/                      pytest suite
 .github/workflows/ci.yml    lint + tests on every push
 ```

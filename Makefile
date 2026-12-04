@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: setup install data load features backtest forecast pipeline test lint audit clean
+.PHONY: setup install data load features backtest forecast replenish powerbi pipeline test lint audit clean
 
 setup:            ## create virtual environment and install everything
 	$(PYTHON) -m venv $(VENV)
@@ -29,7 +29,13 @@ backtest:         ## tune and backtest all models, choose champions, build inter
 forecast:         ## train champions on all history and forecast the next 4 weeks
 	$(PY) -m balaji_forecast.pipeline forecast
 
-pipeline: data load features backtest forecast   ## the full weekly run
+replenish:        ## distributor order recommendations, alerts and the policy simulation
+	$(PY) -m balaji_forecast.pipeline replenish
+
+powerbi:          ## Excel workbook for the Power BI service (exports/balaji_powerbi.xlsx)
+	$(PY) -m balaji_forecast.pipeline powerbi
+
+pipeline: data load features backtest forecast replenish powerbi   ## the full weekly run
 
 test:             ## run all tests
 	$(PY) -m pytest

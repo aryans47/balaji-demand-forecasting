@@ -81,6 +81,17 @@ class GlobalGBM:
         fallback = test["roll_mean_4"].fillna(0).to_numpy(dtype=float)
         return np.where(test[SCALE_COL].isna().to_numpy(), fallback, fc)
 
+    def contributions(self, test: pd.DataFrame) -> np.ndarray | None:
+        """SHAP values per row and feature (ratio scale), from LightGBM's built-in TreeSHAP.
+
+        Returns None with the scikit-learn fallback, which has no built-in SHAP.
+        """
+        if BACKEND != "lightgbm":
+            return None
+        X, _ = design_matrix(test)
+        contrib = self.model.predict(X[self.columns], pred_contrib=True)
+        return np.asarray(contrib)[:, :-1]          # last column is the expected value
+
     def feature_importance(self) -> pd.Series:
         if BACKEND == "lightgbm":
             imp = self.model.booster_.feature_importance(importance_type="gain")

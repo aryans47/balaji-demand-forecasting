@@ -15,8 +15,8 @@ service and Streamlit app on Render, with management reporting in Power BI.
 | 1 | Repository, synthetic data generator, validation (DV-01–DV-08), DuckDB warehouse | Done |
 | 2 | Demand cleaning, features, baselines, rolling backtest, EDA notebook | Done |
 | 3 | Exponential smoothing, LightGBM, ensemble, champion selection, prediction intervals, 4-week forecast | Done |
-| 4 | Replenishment rules, alerts, SHAP explanations, Power BI export | Next |
-| 5 | FastAPI, Streamlit, Docker, Render deployment | Planned |
+| 4 | Distributor orders, stock-out alerts, policy simulation, forecast drivers (SHAP), Power BI workbook | Done |
+| 5 | FastAPI, Streamlit, Docker, Render deployment | Next |
 
 ## Quick start (macOS)
 
@@ -27,12 +27,12 @@ brew install libomp
 git clone https://github.com/<your-username>/balaji-demand-forecasting.git
 cd balaji-demand-forecasting
 make setup        # creates .venv and installs packages (Python 3.11 or 3.12)
-make pipeline     # data -> load -> clean + features -> backtest -> forecast (~10 min)
+make pipeline     # data -> load -> features -> backtest -> forecast -> replenish -> powerbi (~10 min)
 make test         # runs the test suite
 ```
 
 Stages can also be run one by one: `make data`, `make load`, `make features`, `make backtest`,
-`make forecast`. If LightGBM cannot load on macOS (missing OpenMP), the pipeline falls back to
+`make forecast`, `make replenish`, `make powerbi`. If LightGBM cannot load on macOS (missing OpenMP), the pipeline falls back to
 scikit-learn's `HistGradientBoostingRegressor` and records the backend in `artifacts/model_registry.json`.
 The EDA notebook is `notebooks/01_eda.ipynb` (run the pipeline first).
 
@@ -104,6 +104,37 @@ which the gradient-boosting model learns from its features.
 name and version. `artifacts/model_registry.json` records parameters, champions, intervals,
 test metrics, the training cut-off and a data snapshot ID.
 
+**Replenishment (Sprint 4).** Each territory forecast is split to distributors by recent share,
+then turned into an order: order up to forecast demand over lead time + review period + safety
+stock, minus stock on hand and in transit, rounded to full cases and capped by shelf life. Each
+distributor × SKU gets an alert: *Will stock out*, *At risk*, *Excess* or *OK*
+(`artifacts/replenishment.parquet`).
+
+**Policy simulation.** Both ordering rules were replayed week by week against the simulated
+true demand for all 1,404 distributor × SKU pairs. The safety-stock setting was chosen on the
+tuning period (fewest stock-outs with no more than +10% inventory) and then tested on the
+untouched Aug–Nov 2026 period:
+
+| Test period, Aug–Nov 2026 | Stock-out weeks | Lost sales | Inventory |
+| --- | --- | --- | --- |
+| As-is rule (order 1.5 × last 2 weeks' sales) | 3.26% | 0.37% | 0.53 weeks |
+| Forecast-driven rule | 1.46% | 0.17% | 0.49 weeks |
+| Change | **−55%** | **−54%** | **−8%** |
+
+This meets the Phase 1 target (at least 30% fewer stock-out weeks, inventory no more than 10%
+higher). Lesson: the textbook 95% service-level formula *increased* stock-outs, because forecast
+errors measured on cleaned demand understate real spikes. The setting had to be calibrated by
+simulation. (Figures from a scikit-learn-backend run; rerun gives your exact numbers in
+`artifacts/policy_simulation.json`.)
+
+**Forecast drivers.** With LightGBM, every forecast stores its top three drivers from TreeSHAP
+values (e.g. "Diwali +34%, Promotion +12%, Recent sales trend −5%") in
+`artifacts/forecast.parquet`. Forecasts that change by more than 30%, have short history, have a
+wide interval or fall in a festival window are flagged for planner review.
+
+**Power BI.** `make powerbi` writes `exports/balaji_powerbi.xlsx` (9 star-schema sheets). See
+`docs/powerbi_guide.md` for relationships, DAX measures and the five report pages.
+
 ## Project structure
 
 ```text
@@ -123,9 +154,15 @@ src/balaji_forecast/
   models/ets.py             M2 damped-trend exponential smoothing (vectorised)
   models/gbm.py             M3 global gradient boosting per horizon (LightGBM)
   models/select.py          ensemble, champion rule (BR-10), prediction intervals
-  pipeline.py               `features`, `backtest` and `forecast` stages
+  replenishment/policy.py   orders, safety stock, reorder point, alerts (BR-07, BR-11 to BR-17)
+  replenishment/simulate.py as-is vs forecast-driven policy simulation
+  explain/drivers.py        forecast drivers from LightGBM TreeSHAP values (FR-11)
+  export/powerbi.py         star-schema Excel workbook for Power BI (FR-10)
+  pipeline.py               features, backtest, forecast, replenish and powerbi stages
 notebooks/01_eda.ipynb      exploratory data analysis
-artifacts/                  cleaning report, backtest metrics, model registry, forecast
+docs/powerbi_guide.md       Power BI model, DAX measures and report pages
+artifacts/                  cleaning report, backtest metrics, model registry, forecast,
+                            replenishment, policy simulation
 tests/                      pytest suite
 .github/workflows/ci.yml    lint + tests on every push
 ```

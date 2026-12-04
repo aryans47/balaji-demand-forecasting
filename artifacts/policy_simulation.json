@@ -1,0 +1,156 @@
+{
+  "chosen_service_level": 0.999,
+  "chosen_on": "tuning period: fewest stock-out weeks with inventory <= +10% vs as-is",
+  "test_result": {
+    "service_level": null,
+    "stockout_week_pct": 3.26,
+    "lost_sales_pct": 0.37,
+    "avg_inventory_weeks_of_demand": 0.533,
+    "policy": "as_is"
+  },
+  "test_result_forecast_driven": {
+    "service_level": 0.999,
+    "stockout_week_pct": 1.56,
+    "lost_sales_pct": 0.18,
+    "avg_inventory_weeks_of_demand": 0.485,
+    "stockout_weeks_change_pct": -52.1,
+    "inventory_change_pct": -9.0,
+    "meets_phase1_target": true
+  },
+  "tune": {
+    "as_is": {
+      "service_level": null,
+      "stockout_week_pct": 2.38,
+      "lost_sales_pct": 0.3,
+      "avg_inventory_weeks_of_demand": 0.537
+    },
+    "forecast_driven_0.950": {
+      "service_level": 0.95,
+      "stockout_week_pct": 4.39,
+      "lost_sales_pct": 0.5,
+      "avg_inventory_weeks_of_demand": 0.34,
+      "stockout_weeks_change_pct": 84.5,
+      "inventory_change_pct": -36.7,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.975": {
+      "service_level": 0.975,
+      "stockout_week_pct": 2.6,
+      "lost_sales_pct": 0.29,
+      "avg_inventory_weeks_of_demand": 0.391,
+      "stockout_weeks_change_pct": 9.2,
+      "inventory_change_pct": -27.2,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.990": {
+      "service_level": 0.99,
+      "stockout_week_pct": 1.38,
+      "lost_sales_pct": 0.16,
+      "avg_inventory_weeks_of_demand": 0.452,
+      "stockout_weeks_change_pct": -42.0,
+      "inventory_change_pct": -15.8,
+      "meets_phase1_target": true
+    },
+    "forecast_driven_0.995": {
+      "service_level": 0.995,
+      "stockout_week_pct": 0.91,
+      "lost_sales_pct": 0.11,
+      "avg_inventory_weeks_of_demand": 0.494,
+      "stockout_weeks_change_pct": -61.8,
+      "inventory_change_pct": -8.0,
+      "meets_phase1_target": true
+    },
+    "forecast_driven_0.998": {
+      "service_level": 0.998,
+      "stockout_week_pct": 0.57,
+      "lost_sales_pct": 0.07,
+      "avg_inventory_weeks_of_demand": 0.545,
+      "stockout_weeks_change_pct": -76.1,
+      "inventory_change_pct": 1.5,
+      "meets_phase1_target": true
+    },
+    "forecast_driven_0.999": {
+      "service_level": 0.999,
+      "stockout_week_pct": 0.43,
+      "lost_sales_pct": 0.05,
+      "avg_inventory_weeks_of_demand": 0.581,
+      "stockout_weeks_change_pct": -81.9,
+      "inventory_change_pct": 8.2,
+      "meets_phase1_target": true
+    },
+    "period": {
+      "from": "2025-12-29",
+      "to": "2026-08-03",
+      "weeks": 32,
+      "distributor_sku_pairs": 1404
+    }
+  },
+  "test": {
+    "as_is": {
+      "service_level": null,
+      "stockout_week_pct": 3.26,
+      "lost_sales_pct": 0.37,
+      "avg_inventory_weeks_of_demand": 0.533
+    },
+    "forecast_driven_0.950": {
+      "service_level": 0.95,
+      "stockout_week_pct": 7.7,
+      "lost_sales_pct": 1.14,
+      "avg_inventory_weeks_of_demand": 0.293,
+      "stockout_weeks_change_pct": 136.2,
+      "inventory_change_pct": -45.0,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.975": {
+      "service_level": 0.975,
+      "stockout_week_pct": 5.55,
+      "lost_sales_pct": 0.77,
+      "avg_inventory_weeks_of_demand": 0.333,
+      "stockout_weeks_change_pct": 70.2,
+      "inventory_change_pct": -37.5,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.990": {
+      "service_level": 0.99,
+      "stockout_week_pct": 3.69,
+      "lost_sales_pct": 0.49,
+      "avg_inventory_weeks_of_demand": 0.381,
+      "stockout_weeks_change_pct": 13.2,
+      "inventory_change_pct": -28.5,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.995": {
+      "service_level": 0.995,
+      "stockout_week_pct": 2.82,
+      "lost_sales_pct": 0.35,
+      "avg_inventory_weeks_of_demand": 0.415,
+      "stockout_weeks_change_pct": -13.5,
+      "inventory_change_pct": -22.1,
+      "meets_phase1_target": false
+    },
+    "forecast_driven_0.998": {
+      "service_level": 0.998,
+      "stockout_week_pct": 1.95,
+      "lost_sales_pct": 0.24,
+      "avg_inventory_weeks_of_demand": 0.455,
+      "stockout_weeks_change_pct": -40.2,
+      "inventory_change_pct": -14.6,
+      "meets_phase1_target": true
+    },
+    "forecast_driven_0.999": {
+      "service_level": 0.999,
+      "stockout_week_pct": 1.56,
+      "lost_sales_pct": 0.18,
+      "avg_inventory_weeks_of_demand": 0.485,
+      "stockout_weeks_change_pct": -52.1,
+      "inventory_change_pct": -9.0,
+      "meets_phase1_target": true
+    },
+    "period": {
+      "from": "2026-08-10",
+      "to": "2026-11-23",
+      "weeks": 16,
+      "distributor_sku_pairs": 1404
+    }
+  }
+}

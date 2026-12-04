@@ -3,6 +3,8 @@
   python -m balaji_forecast.pipeline features   # clean demand, build panel and features
   python -m balaji_forecast.pipeline backtest   # tune + backtest all models, pick champions
   python -m balaji_forecast.pipeline forecast   # train on all history, forecast the next 4 weeks
+  python -m balaji_forecast.pipeline replenish  # distributor orders, alerts, policy simulation
+  python -m balaji_forecast.pipeline powerbi    # Excel workbook for Power BI
   python -m balaji_forecast.pipeline all
 """
 
@@ -17,6 +19,8 @@ import numpy as np
 import pandas as pd
 
 from balaji_forecast.config import Settings, load_settings
+from balaji_forecast.explain.drivers import top_drivers
+from balaji_forecast.export.powerbi import export_workbook
 from balaji_forecast.features.build_features import build_all, extend_panel
 from balaji_forecast.features.clean_demand import (
     clean_distributor_demand,
@@ -37,6 +41,12 @@ from balaji_forecast.models.select import (
     coverage,
     interval_table,
 )
+from balaji_forecast.replenishment.policy import (
+    build_replenishment,
+    distributor_error_sigma,
+    distributor_shares,
+)
+from balaji_forecast.replenishment.simulate import simulate
 
 ETS, GBM, ENS = "M2_ets_damped", "M3_lightgbm", "M4_ensemble"
 
@@ -221,6 +231,21 @@ def _snapshot_id(settings: Settings) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
+def add_review_flags(fc: pd.DataFrame) -> pd.DataFrame:
+    """Human-review triggers from the Phase 3 design (planner checks these forecasts first)."""
+    reasons = pd.DataFrame({
+        "change_vs_recent_over_30pct": (fc["forecast_units"] - fc["recent_4wk_avg"]).abs()
+        > 0.3 * fc["recent_4wk_avg"].clip(lower=1),
+        "short_history": fc["weeks_of_history"] < 12,
+        "wide_interval": (fc["upper_80"] - fc["lower_80"]) > fc["forecast_units"],
+        "festival_window": fc["festival_window"],
+    })
+    fc = fc.copy()
+    fc["review_flag"] = reasons.any(axis=1)
+    fc["review_reasons"] = reasons.apply(lambda r: ", ".join(r.index[r.values]), axis=1)
+    return fc
+
+
 def stage_forecast(settings: Settings) -> pd.DataFrame:
     art = _dir(settings, "artifacts")
     registry = json.loads((art / "model_registry.json").read_text())
@@ -245,12 +270,16 @@ def stage_forecast(settings: Settings) -> pd.DataFrame:
             continue
         train = f[f["demand"].notna()]
         fc = {name: fn(test) for name, fn in BASELINES.items() if name in needed}
+        drivers = np.array(["[]"] * len(test), dtype=object)
         if needed & {ETS, ENS}:
             fc[ETS] = ets.predict(test)
         if needed & {GBM, ENS}:
             model = gbm.GlobalGBM(registry["gbm_params"]).fit(train)
             fc[GBM] = model.predict(test)
             importances[f"h{h}"] = model.feature_importance().head(15).round(1).to_dict()
+            contrib = model.contributions(test)
+            if contrib is not None:
+                drivers = np.array(top_drivers(contrib, model.columns), dtype=object)
         if ENS in needed:
             fc[ENS] = (fc[ETS] + fc[GBM]) / 2
         cats = test["category"].astype(str).to_numpy()
@@ -258,16 +287,22 @@ def stage_forecast(settings: Settings) -> pd.DataFrame:
         forecast = np.zeros(len(test))
         for name, values in fc.items():
             forecast = np.where(chosen == name, values, forecast)
+        drivers = np.where(np.isin(chosen, [GBM, ENS]), drivers, "[]")
         parts.append(pd.DataFrame({
             "run_id": run_id, "forecast_origin": origin, "target_week": test["week_start"].values,
             "horizon": h, "territory_id": test["territory_id"].astype(str).values,
             "sku_id": test["sku_id"].astype(str).values, "category": cats, "state": test["state"].astype(str).values,
             "model_name": chosen, "forecast": np.round(np.clip(forecast, 0, None)),
+            "recent_4wk_avg": test["roll_mean_4"].to_numpy(float).round(1),
+            "festival_window": test["festival_window"].to_numpy(bool),
+            "weeks_of_history": test["weeks_since_launch"].to_numpy(int) - (h - 1),
+            "top_drivers": drivers,
         }))
 
     out = pd.concat(parts, ignore_index=True)
     out = apply_intervals(out, pd.DataFrame(registry["intervals"])).rename(columns={"forecast": "forecast_units"})
     out["model_version"] = out["model_name"] + "-" + origin.strftime("%Y.%m.%d")
+    out = add_review_flags(out)
     out.to_parquet(art / "forecast.parquet", index=False)
 
     registry.update({"last_run_id": run_id, "forecast_origin": origin.date().isoformat(),
@@ -281,9 +316,84 @@ def stage_forecast(settings: Settings) -> pd.DataFrame:
     return out
 
 
+# ---------------------------------------------------------------------------
+# stage: replenishment + policy simulation
+# ---------------------------------------------------------------------------
+def stage_replenish(settings: Settings) -> pd.DataFrame:
+    art = _dir(settings, "artifacts")
+    cfg = settings["replenishment"]
+    t = read_staging(settings, ["dim_product", "dim_territory", "dim_distributor",
+                                "fact_inventory_weekly", "fact_sales_weekly"])
+    dist_demand = pd.read_parquet(settings.path("features") / "distributor_demand.parquet")
+    forecast = pd.read_parquet(art / "forecast.parquet")
+    backtest = pd.read_parquet(_backtest_dir(settings) / "backtest.parquet")
+    champ = backtest[backtest["model"] == "Champion"]
+    share_weeks = settings["forecast"]["distributor_share_weeks"]
+
+    # 1) Choose the service-level setting by simulating the TUNING period: the setting with the
+    #    fewest stock-out weeks that keeps inventory within +10% of the as-is rule (the Phase 1
+    #    inventory budget). The normal safety-stock formula understates real tail risk (errors are
+    #    measured on cleaned demand, which smooths the biggest spikes), so the setting is calibrated
+    #    by simulation rather than taken at face value.
+    sim_args = dict(asis_cover=settings["generator"]["asis_order_cover_weeks"])
+    levels = cfg.get("service_level_grid", [cfg["service_level"]])
+    tables = {}
+    for split in ["tune", "test"]:
+        part = champ[champ["split"] == split]
+        start = pd.Timestamp(part["week_start"].min())
+        shares_at = distributor_shares(dist_demand, share_weeks, as_of=start - pd.Timedelta(weeks=1))
+        sigma_src = champ[champ["split"] == "tune"]          # errors known before the test period
+        sigma = distributor_error_sigma(sigma_src, dist_demand, shares_at)
+        tables[split] = simulate(read_truth(settings), t["fact_sales_weekly"], part, shares_at, sigma,
+                                 t["dim_product"], t["dim_territory"], t["dim_distributor"], cfg,
+                                 service_levels=levels, **sim_args)
+    tune_runs = [v for k, v in tables["tune"].items() if k.startswith("forecast_driven")]
+    within = [v for v in tune_runs if v["inventory_change_pct"] <= 10] or tune_runs
+    chosen = min(within, key=lambda v: v["stockout_week_pct"])["service_level"]
+    chosen_key = f"forecast_driven_{chosen:.3f}"
+    sim = {"chosen_service_level": chosen,
+           "chosen_on": "tuning period: fewest stock-out weeks with inventory <= +10% vs as-is",
+           "test_result": tables["test"]["as_is"] | {"policy": "as_is"},
+           "test_result_forecast_driven": tables["test"][chosen_key],
+           "tune": tables["tune"], "test": tables["test"]}
+    _write_json(sim, art / "policy_simulation.json")
+
+    # 2) Live recommendations with the chosen setting
+    shares_now = distributor_shares(dist_demand, share_weeks)
+    live_cfg = cfg | {"service_level": chosen}
+    rec = build_replenishment(forecast, shares_now, distributor_error_sigma(champ, dist_demand, shares_now),
+                              t["fact_inventory_weekly"], t["dim_product"], t["dim_territory"], live_cfg)
+    rec.insert(0, "run_id", forecast["run_id"].iloc[0])
+    rec["service_level"] = chosen
+    rec.to_parquet(art / "replenishment.parquet", index=False)
+
+    cols = ["service_level", "stockout_week_pct", "lost_sales_pct", "avg_inventory_weeks_of_demand",
+            "stockout_weeks_change_pct", "inventory_change_pct", "meets_phase1_target"]
+    for split in ["tune", "test"]:
+        p = tables[split]["period"]
+        print(f"\nPolicy simulation, {split} period {p['from']} to {p['to']} (true demand):")
+        tab = pd.DataFrame({k: v for k, v in tables[split].items() if k != "period"}).T
+        print(tab.reindex(columns=cols).to_string())
+    print(f"\nService level chosen on the tuning period: {chosen}")
+    a, f = tables["test"]["as_is"], tables["test"][chosen_key]
+    print(f"Test period at {chosen}: stock-out weeks {a['stockout_week_pct']}% -> {f['stockout_week_pct']}% "
+          f"({f['stockout_weeks_change_pct']:+}%), inventory {f['inventory_change_pct']:+}%")
+    print(f"\nRecommendations for {len(rec):,} distributor x SKU pairs, stock as of {rec['stock_week'].iloc[0]:%Y-%m-%d}")
+    print(rec["alert_status"].value_counts().to_string())
+    print(f"Total recommended order: {rec['recommended_order_units'].sum():,} packs")
+    return rec
+
+
+def stage_powerbi(settings: Settings):
+    print("Building Power BI workbook (about a minute)...")
+    path = export_workbook(settings)
+    print(f"Wrote {path}")
+    return path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=["features", "backtest", "forecast", "all"])
+    parser.add_argument("stage", choices=["features", "backtest", "forecast", "replenish", "powerbi", "all"])
     parser.add_argument("--config", default=None)
     args = parser.parse_args()
     settings = load_settings(args.config)
@@ -293,6 +403,10 @@ def main() -> None:
         stage_backtest(settings)
     if args.stage in ("forecast", "all"):
         stage_forecast(settings)
+    if args.stage in ("replenish", "all"):
+        stage_replenish(settings)
+    if args.stage in ("powerbi", "all"):
+        stage_powerbi(settings)
 
 
 if __name__ == "__main__":

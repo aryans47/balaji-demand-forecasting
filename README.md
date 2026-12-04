@@ -21,8 +21,8 @@ service and Streamlit app on Render, with management reporting in Power BI.
 
 ## Live demo
 
-- **Web app:** _add your Render app URL here_
-- **API docs:** _add your Render API URL here_ + `/docs`
+- **Web app:** https://balaji-forecast-app.onrender.com
+- **API docs:** https://balaji-forecast-api.onrender.com/docs
 
 Free Render services sleep after 15 minutes without traffic; the first visit takes about a minute
 to wake them up.
